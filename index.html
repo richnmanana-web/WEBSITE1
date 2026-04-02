@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Design Studio - Design for the Web3 World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000;
+            --dark-gray: #1a1a1a;
+            --gray: #666;
+            --light-gray: #999;
+            --white: #fff;
+            --spacing-sm: 8px;
+            --spacing-md: 12px;
+            --spacing-lg: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'SF Pro Display', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ============== NAVBAR ============== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 38px 110px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 68px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 88px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #00ff00;
+        }
+
+        /* ============== MAIN CONTENT ============== */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-content {
+            width: 100%;
+            max-width: 2100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ============== SECTION STYLING ============== */
+        .hero-section {
+            padding: 8px 0;
+            min-height: auto;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1430px;
+            height: auto;
+            display: block;
+        }
+
+        .clients-section,
+        .projects-section,
+        .otherprojects-section,
+        .helpgrow-section,
+        .about-section,
+        .whats-section {
+            padding: 8px 0;
+            background-color: var(--black);
+        }
+
+        .section-image {
+            width: 100%;
+            max-width: 90%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 85%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============== FOOTER ============== */
+        footer {
+            background-color: var(--black);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: var(--spacing-lg) 110px;
+            color: var(--light-gray);
+        }
+
+        .footer-container {
+            max-width: 2100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 132px;
+            margin-bottom: 110px;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .footer-left h2 {
+            color: var(--white);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-center {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-center h3 {
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-right h3 {
+            margin-bottom: 24px;
+        }
+
+        .footer-right a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .footer-right a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--white);
+        }
+
+        /* ============== RESPONSIVE DESIGN ============== */
+        @media (max-width: 1200px) {
+            nav {
+                padding: 33px 88px;
+            }
+
+            .nav-links {
+                gap: 72px;
+            }
+
+            .hero-section,
+            .clients-section,
+            .projects-section,
+            .otherprojects-section,
+            .helpgrow-section,
+            .about-section {
+                padding: var(--spacing-md) 88px;
+            }
+
+            footer {
+                padding: var(--spacing-md) 88px;
+            }
+
+            .footer-container {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 26px 52px;
+                flex-direction: column;
+                gap: 31px;
+            }
+
+            .nav-links {
+                gap: 44px;
+                font-size: 18px;
+            }
+
+            main {
+                margin-top: 120px;
+            }
+
+            .hero-section,
+            .clients-section,
+            .projects-section,
+            .otherprojects-section,
+            .helpgrow-section,
+            .about-section {
+                padding: var(--spacing-sm) 52px;
+            }
+
+            footer {
+                padding: var(--spacing-sm) 52px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                margin-bottom: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .footer-bottom-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 22px 26px;
+            }
+
+            .nav-logo img {
+                height: 55px;
+            }
+
+            .nav-links {
+                gap: 26px;
+                font-size: 16px;
+            }
+
+            .hero-section,
+            .clients-section,
+            .projects-section,
+            .otherprojects-section,
+            .helpgrow-section,
+            .about-section {
+                padding: 66px 26px;
+            }
+
+            footer {
+                padding: 66px 26px;
+            }
+
+            :root {
+                --spacing-lg: 60px;
+                --spacing-md: 50px;
+            }
+        }
+
+        /* ============== ANIMATIONS ============== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============== NAVBAR ============== -->
+    <nav>
+        <div class="nav-logo">
+            <img src="./images/logo.png" alt="Web3 Design Studio">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============== MAIN CONTENT ============== -->
+    <main>
+        <!-- SECTION 1: HERO -->
+        <section class="hero-section" id="home">
+            <div class="section-content">
+                <img src="./images/iphone2.png" alt="Web3 Design Studio - iPhone Mockup" class="hero-image">
+            </div>
+        </section>
+
+        <!-- SECTION 2: CLIENTS -->
+        <section class="clients-section">
+            <div class="section-content">
+                <img src="./images/logos2.png" alt="Our Clients" class="section-image">
+            </div>
+        </section>
+
+        <!-- SECTION 2.5: WHATS -->
+        <section class="whats-section">
+            <div class="section-content">
+                <img src="./images/whats.png" alt="What's Web3 Studio" class="section-image">
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROJECTS -->
+        <section class="projects-section" id="projects">
+            <div class="section-content">
+                <img src="./images/projects.png" alt="Featured Projects" class="section-image">
+            </div>
+        </section>
+
+        <!-- SECTION 4: OTHER PROJECTS -->
+        <section class="otherprojects-section">
+            <div class="section-content">
+                <img src="./images/otherprojects.png" alt="Other Projects" class="section-image">
+            </div>
+        </section>
+
+        <!-- SECTION 5: HOW WE CAN HELP GROW -->
+        <section class="helpgrow-section">
+            <div class="section-content">
+                <img src="./images/divhelpgrow.png" alt="How We Can Help Grow" class="section-image">
+            </div>
+        </section>
+
+        <!-- SECTION 6: ABOUT -->
+        <section class="about-section" id="about">
+            <div class="section-content">
+                <img src="./images/about.png" alt="About Us" class="section-image">
+            </div>
+        </section>
+    </main>
+
+    <!-- ============== FOOTER ============== -->
+    <footer id="contact">
+        <div class="footer-container">
+            <!-- Left: Studio Info -->
+            <div class="footer-section footer-left">
+                <h2>Web3 product studio</h2>
+                <p>Designing innovative digital experiences for the next generation of decentralized web. We create beautifully crafted Web3 products that combine aesthetics with functionality.</p>
+            </div>
+
+            <!-- Center: Navigation -->
+            <div class="footer-section footer-center">
+                <h3>Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Right: Contact Info -->
+            <div class="footer-section footer-right">
+                <h3>Get in Touch</h3>
+                <p>Email: <a href="mailto:hello@web3studio.design">hello@web3studio.design</a></p>
+                <p style="margin-top: 16px;">Ready to bring your Web3 vision to life? Let's talk.</p>
+            </div>
+        </div>
+
+        <!-- Bottom: Copyright & Links -->
+        <div class="footer-bottom">
+            <span>&copy; 2026 Web3 Design Studio. All rights reserved.</span>
+            <ul class="footer-bottom-links">
+                <li><a href="#privacy">Privacy Policy</a></li>
+                <li><a href="#terms">Terms of Service</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

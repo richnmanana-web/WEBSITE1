@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Design Studio - Modern Design for Web3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #000;
+            --dark-bg: #0a0a0a;
+            --text-light: #fff;
+            --text-gray: #999;
+            --text-dark-gray: #666;
+            --accent-green: #00ff00;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --border-dark: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'SF Pro Display', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============== NAVBAR ============== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-dark);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* ============== MAIN CONTENT ============== */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            width: 100%;
+            padding: 80px 60px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ============== HERO SECTION ============== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--text-light), var(--text-gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: 2px solid var(--accent-green);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-green);
+            color: var(--primary-black);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: var(--primary-black);
+            border-color: var(--accent-green);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-green);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            filter: drop-shadow(0 40px 80px rgba(0, 255, 0, 0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ============== CLIENTS SECTION ============== */
+        .clients {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05));
+        }
+
+        .section-heading {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .client-logo {
+            width: 160px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .client-logo img {
+            width: 100%;
+            height: auto;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .client-logo:hover {
+            border-color: var(--accent-green);
+            background: rgba(0, 255, 0, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .client-logo:hover img {
+            opacity: 1;
+            filter: brightness(1.2);
+        }
+
+        /* ============== PROJECTS SECTION ============== */
+        .projects {
+            background-color: var(--primary-black);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid var(--border-dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 255, 0, 0.15);
+        }
+
+        .project-card-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(139, 92, 246, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-card-image::before {
+            opacity: 1;
+        }
+
+        .project-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-card-image img {
+            transform: scale(1.05);
+        }
+
+        .project-card-content {
+            padding: 32px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            font-size: 15px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(0, 255, 0, 0.1);
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+
+        /* ============== OTHER PROJECTS SECTION ============== */
+        .other-projects {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02), rgba(236, 72, 153, 0.02));
+        }
+
+        /* ============== HELP GROW SECTION ============== */
+        .help-grow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .help-grow-content h2 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+
+        .help-grow-items {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .help-item {
+            padding: 24px;
+            border-left: 3px solid var(--accent-green);
+            border-radius: 8px;
+            background: rgba(0, 255, 0, 0.02);
+        }
+
+        .help-item h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .help-item p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .help-grow-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .help-grow-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+        }
+
+        /* ============== ABOUT SECTION ============== */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+        }
+
+        .about-content h2 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-content ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .about-content li {
+            font-size: 15px;
+            color: var(--text-gray);
+            padding: 12px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .about-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* ============== FOOTER ============== */
+        footer {
+            background-color: var(--dark-bg);
+            border-top: 1px solid var(--border-dark);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            color: var(--text-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-description {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 16px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-dark);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* ============== RESPONSIVE DESIGN ============== */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 16px 40px;
+            }
+
+            section {
+                padding: 60px 40px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+
+            .help-grow,
+            .about {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .help-grow-content h2,
+            .about-content h2 {
+                font-size: 40px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 24px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            main {
+                margin-top: 120px;
+            }
+
+            section {
+                padding: 50px 24px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .section-heading {
+                font-size: 36px;
+            }
+
+            .hero-image img {
+                max-width: 300px;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 12px 16px;
+            }
+
+            .nav-logo img {
+                height: 36px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                font-size: 10px;
+            }
+
+            section {
+                padding: 40px 16px;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .hero-button {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ============== UTILITY CLASSES ============== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-green);
+            color: var(--primary-black);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============== NAVBAR ============== -->
+    <nav>
+        <div class="nav-logo">
+            <img src="./images/logo.png" alt="Web3 Design Studio Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#other-projects">Other Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============== MAIN CONTENT ============== -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Design Studio for the Web3 World</h1>
+                        <p>We create modern, innovative designs that help your Web3 products stand out. From mobile apps to platforms, we bring your vision to life with cutting-edge design and seamless user experiences.</p>
+                        <div class="hero-cta">
+                            <a href="#projects" class="btn btn-primary">View Projects</a>
+                            <a href="#contact" class="btn">Get in Touch</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="./images/iphone2.png" alt="Web3 Design Studio Mobile Mockup">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTS SECTION -->
+        <section class="clients" id="clients">
+            <div class="container">
+                <h2 class="section-heading">Our Clients</h2>
+                <p class="section-subtitle">Trusted by leading Web3 projects and crypto brands worldwide</p>
+                <div class="clients-grid">
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                    <div class="client-logo">
+                        <img src="./images/logo.png" alt="Client Logo">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="projects" id="projects">
+            <div class="container">
+                <h2 class="section-heading">Featured Projects</h2>
+                <p class="section-subtitle">Showcase of our most impactful Web3 design work</p>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 1">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Crypto Trading Platform</h3>
+                            <p>A sleek and intuitive cryptocurrency trading dashboard designed for professional traders with real-time data visualization.</p>
+                            <span class="project-tag">UI/UX Design</span>
+                            <span class="project-tag">Web3</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 2">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>NFT Marketplace</h3>
+                            <p>Modern and engaging NFT marketplace interface with collection browsing, bidding system, and wallet integration.</p>
+                            <span class="project-tag">UI/UX Design</span>
+                            <span class="project-tag">Mobile</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 3">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>DeFi Protocol Dashboard</h3>
+                            <p>Comprehensive DeFi protocol interface with yield farming, liquidity pools, and governance features for seamless interaction.</p>
+                            <span class="project-tag">Product Design</span>
+                            <span class="project-tag">Web3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OTHER PROJECTS SECTION -->
+        <section class="other-projects" id="other-projects">
+            <div class="container">
+                <h2 class="section-heading">Other Projects</h2>
+                <p class="section-subtitle">Additional design work that showcases our versatility</p>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 4">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Web3 Wallet App</h3>
+                            <p>User-friendly wallet application with multi-chain support, transaction history, and secure key management features.</p>
+                            <span class="project-tag">Mobile App</span>
+                            <span class="project-tag">UX Design</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 5">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>DAO Governance Portal</h3>
+                            <p>Intuitive governance interface for decentralized autonomous organization with voting, proposals, and treasury management.</p>
+                            <span class="project-tag">Platform Design</span>
+                            <span class="project-tag">Web3</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-card-image">
+                            <img src="./images/navpic1.png" alt="Project 6">
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Blockchain Explorer</h3>
+                            <p>Advanced blockchain data visualization tool with real-time transaction tracking and network analytics dashboard.</p>
+                            <span class="project-tag">Data Visualization</span>
+                            <span class="project-tag">Web3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HELP GROW SECTION -->
+        <section class="help-grow-section" id="help-grow">
+            <div class="container">
+                <div class="help-grow">
+                    <div class="help-grow-content">
+                        <h2>How We Can Help Grow</h2>
+                        <p style="color: var(--text-gray); margin-bottom: 40px; font-size: 16px; line-height: 1.8;">We partner with Web3 projects to elevate their brand and user experience. Our comprehensive design solutions cover everything from initial concept to production.</p>
+                        <div class="help-grow-items">
+                            <div class="help-item">
+                                <h3>Product Clarity</h3>
+                                <p>We make complex Web3 concepts clear and accessible through intuitive design patterns and user research.</p>
+                            </div>
+                            <div class="help-item">
+                                <h3>UI/UX Design</h3>
+                                <p>Beautiful, functional interfaces that users love. We focus on simplicity and elegance in every interaction.</p>
+                            </div>
+                            <div class="help-item">
+                                <h3>Scalable Design Systems</h3>
+                                <p>Reusable components and guidelines that grow with your product, ensuring consistency across all platforms.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="help-grow-image">
+                        <img src="./images/divhelpgrow.png" alt="How We Help Grow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about">
+                    <div class="about-image">
+                        <img src="./images/about.png" alt="About Our Team">
+                    </div>
+                    <div class="about-content">
+                        <h2>About Web3 Design Studio</h2>
+                        <p>We're a team of passionate designers and developers dedicated to creating exceptional digital experiences for the Web3 ecosystem.</p>
+                        <p>Since our founding, we've worked with leading blockchain projects, DeFi protocols, and NFT platforms to push the boundaries of design innovation.</p>
+                        <ul>
+                            <li>Award-winning design team with Web3 expertise</li>
+                            <li>250+ successful projects delivered</li>
+                            <li>Focus on user experience and aesthetic excellence</li>
+                            <li>Collaborative approach with transparent communication</li>
+                            <li>Committed to staying ahead of Web3 trends</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary mt-40">Start Your Project</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============== FOOTER ============== -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="./images/logo.png" alt="Web3 Design Studio">
+                </div>
+                <p class="footer-description">Designing innovative digital experiences for the Web3 world. We create beautifully crafted products that combine aesthetics with functionality.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#clients">Clients</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">Web3 Design</a></li>
+                    <li><a href="#">Product Design</a></li>
+                    <li><a href="#">Branding</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Get in Touch</h3>
+                <ul>
+                    <li><a href="mailto:hello@web3studio.design">hello@web3studio.design</a></li>
+                    <li><a href="tel:+11234567890">+1 (123) 456-7890</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Web3 Design Studio. All rights reserved.</span>
+            <div>
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Smooth scroll to top
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .help-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
